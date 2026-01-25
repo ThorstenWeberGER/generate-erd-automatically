@@ -1,0 +1,5 @@
+packages:
+  - name: dbt_constraints
+    package: Snowflake-Labs/dbt_constraints
+    version: 1.0.7
+sha1_hash: ecb54e9b58d5d16c8afc5807f075446964fe08f8

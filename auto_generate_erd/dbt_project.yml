@@ -1,0 +1,24 @@
+name: 'auto_generate_erd'
+version: '1.0.0'
+profile: 'auto_generate_erd'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# --- Seed Configuration ---
+seeds:
+  +persist_docs:
+    relation: true
+    columns: true
+  +auto_generate_erd: 
+    # General settings for all seeds in this project
+    +file_format: csv
+    +header: true

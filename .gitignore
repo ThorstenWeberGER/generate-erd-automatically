@@ -1,0 +1,5 @@
+# Secrets niemals committen
+.secrets/
+.secrets
+.env
+logs/

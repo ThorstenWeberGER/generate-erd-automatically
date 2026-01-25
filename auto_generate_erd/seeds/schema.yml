@@ -1,0 +1,70 @@
+version: 2
+
+seeds:
+  - name: dim_products
+    description: "Product master data loaded from seed."
+    columns:
+      - name: product_key
+        description: "Unique identifier for each product."
+        tests:
+          - dbt_constraints.primary_key
+      - name: category
+        description: "Product category."
+        tests:
+          - not_null
+      - name: name
+        description: "Name of the product."
+        tests:
+          - not_null
+
+  - name: dim_customers
+    description: "Customer master data loaded from seed."
+    columns:
+      - name: customer_key
+        description: "Unique identifier for each customer."
+        tests:
+          - dbt_constraints.primary_key
+      - name: lastname
+        description: "Customer's last name."
+        tests:
+          - not_null
+      - name: firstname
+        description: "Customer's first name."
+        tests:
+          - not_null
+
+  - name: fct_orders
+    description: "Order transaction data loaded from seed."
+    columns:
+      - name: order_key
+        description: "Unique identifier for each order record."
+        tests:
+          - dbt_constraints.primary_key
+      - name: order_id
+        description: "Internal/External order ID."
+        tests:
+          - not_null
+      - name: customer_key
+        description: "Foreign key referencing the customer who placed the order."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: product_key
+        description: "Foreign key referencing the ordered product."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+      - name: lineitem_key
+        description: "Unique identifier for each line item within an order."
+        tests:
+          - not_null
+      - name: order_value_eur
+        description: "Order value in Euros."
+        tests:
+          - not_null

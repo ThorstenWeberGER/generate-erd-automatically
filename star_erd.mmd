@@ -1,0 +1,22 @@
+erDiagram
+    dim_customers {
+customer_key INTEGER PK
+lastname TEXT
+firstname TEXT
+    }
+    dim_products {
+product_key INTEGER PK
+name TEXT
+category TEXT
+    }
+    fct_orders {
+order_key INTEGER PK
+order_id TEXT
+customer_key INTEGER FK
+product_key INTEGER FK
+lineitem_key INTEGER
+order_value_eur FLOAT
+    }
+
+    dim_products ||--o{ fct_orders : "product_key"
+    dim_customers ||--o{ fct_orders : "customer_key"
