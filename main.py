@@ -68,7 +68,7 @@ def load_config():
     """
     Loads configuration from .env file.
     """
-    env_file = Path(".env")
+    env_file = Path(".secrets") / ".env"
     if env_file.exists():
         load_dotenv(env_file, override=False)
         logging.info(f"Config loaded from {env_file}")
@@ -464,6 +464,7 @@ def main():
     fact_table = os.getenv("FACT_TABLE")
     max_depth = int(os.getenv("MAX_DEPTH", "10"))
     output_file = os.getenv("OUTPUT_FILE", "erd_output.mmd")
+    output_folder = os.getenv("OUTPUT_FOLDER", "results")
     
     if not fact_table:
         logging.error("FACT_TABLE missing in .env")
@@ -477,6 +478,10 @@ def main():
     logging.info(f"  Fact Table: {fact_table}")
     logging.info(f"  Max Depth: {max_depth}")
     logging.info(f"  Output File: {output_file}")
+    logging.info(f"  Output Folder: {output_folder}")
+    
+    Path(output_folder).mkdir(exist_ok=True)
+    output_file = Path(output_folder) / output_file    
     
     # === 4) Connect to PostgreSQL ===
     try:

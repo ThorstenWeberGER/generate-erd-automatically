@@ -1,8 +1,11 @@
 # Auto-Generate ERD from dbt Constraints 🚀
 
-    Turn dbt tests into physical database constraints and always-up-to-date ER diagrams.
-
+```markdown
+Turn dbt tests into database constraints and always-up-to-date ER diagrams.
+```
 This project demonstrates how dbt can be used as a single source of truth for both data integrity and data model documentation by automatically generating ER diagrams directly from database metadata. 
+
+![Overview](docs/dbt_to_erd_image.png)
 
 ## Short Summary
 
@@ -12,10 +15,15 @@ This project demonstrates how dbt can be used as a single source of truth for bo
 * Generate Mermaid ER diagrams directly from the database
 * Documentation stays in sync with the actual schema
 
+## Example result - automatically generated
+
+  <img src="docs/erd_example.png" alt="ERD-Diagram" width="300" height="300">
+
 ## The Core Idea
 
-    If a relationship changes in dbt, the constraint changes, and the ERD updates automatically. No manual diagrams. No drift. No additional work.
-
+```markdown
+Schema evolution, a new column, a new dimension table or changed relationships, the ERD updates automatically. No manual diagrams. No drift. No additional work. Documentaiton always up to date.
+```
 Modern analytics stacks evolve quickly, but documentation often lags behind reality. This repository showcases a code-first, metadata-driven workflow where:
 
 1. dbt tests define logical relationships
@@ -24,34 +32,36 @@ Modern analytics stacks evolve quickly, but documentation often lags behind real
 
 3. ER diagrams are generated from this metadata / the database itself, not hand-drawn
 
+This keeps modeling, enforcement, and documentation aligned by design.
+
+
 ## Why This Is Useful
 
-### Documentation That Cannot Go Out of Sync
+#### Documentation That Cannot Go Out of Sync
 
-ER diagrams are derived from the database schema, not from manually maintained files. If the schema changes, the documentation changes with it.
+* ER diagrams are derived from the database schema, not from manually maintained files. If the schema changes, the documentation changes with it.
 
-### dbt Tests Become Real Constraints. 
+#### dbt Tests Become Real Constraints. 
 
-Code only once. Standard dbt are translated into: Primary Keys and Foreign Keys constraints.
+* Code only once. Standard dbt are translated into: Primary Keys and Foreign Keys constraints.
 
-### Automatic Schema Intelligence
+#### Automatic Schema Intelligence
 
-The Python generator traverses foreign key relationships recursively and can identify fact tables, detect star and snowflake schemas and build a complete relationship graph starting from a fact table
+* The Python generator traverses foreign key relationships recursively and can identify fact tables, detect star and snowflake schemas and build a complete relationship graph starting from a fact table
 
-### Native Mermaid Output
+#### Native Mermaid Output
 
-Use the generated .mmd files directly in: Github, VS Code, Confluence. Plugins exist.
+* Use the generated .mmd files directly in: Github, VS Code, Confluence. Plugins exist.
 
 ## ⚙️ The Workflow
 
 ```mermaid
-flowchart LR
-    dbt[dbt Models & Tests] -->|dbt-constraints pkg| DB[(Database with Constraints)]
-    DB -->|SQLAlchemy Reflection| Py[Python Generator]
-    Py -->|Generates| MMD[Mermaid ERD .mmd]
-    MMD -->|Renders in| Docs[GitHub / Confluence]
+flowchart TD
+    dbt[dbt Models & Tests] 
+    --> db[Database with Constraints] 
+    --> Py[Python Generator] 
+    --> MMD[Mermaid ERD .mmd]
 ```
-
 ## Technology Stack
 
 * **dbt Core**: Defines models and tests that act as the semantic layer.
@@ -95,20 +105,3 @@ packages:
   - package: Snowflake-Labs/dbt_constraints
     version: ">=0.6.0"
 ```
-
-## What You Maintain as an Engineer
-
-`You only maintain dbt tests.` From those tests, everything else is derived automatically:
-
-* Constraints are created in the database
-* Relationships are discoverable via information schema
-* ER diagrams are generated programmatically
-* This keeps modeling, enforcement, and documentation aligned by design.
-
-## Outcome
-
-* A reproducible, metadata-driven ERD pipeline
-* Zero manual diagram maintenance
-* Documentation that reflects the actual warehouse schema
-* A strong example of analytics engineering best practices
-
