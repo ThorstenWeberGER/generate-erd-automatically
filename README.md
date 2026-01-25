@@ -17,14 +17,15 @@ This project demonstrates how dbt can be used as a single source of truth for bo
 
 ## Example result - automatically generated
 
-  <img src="docs/erd_example.png" alt="ERD-Diagram" width="300" height="300">
+  <img src="docs/erd_example.png" alt="ERD-Diagram" width="500" height="350">
 
 ## The Core Idea
 
-```markdown
-Schema evolution, a new column, a new dimension table or changed relationships, the ERD updates automatically. No manual diagrams. No drift. No additional work. Documentaiton always up to date.
-```
-Modern analytics stacks evolve quickly, but documentation often lags behind reality. This repository showcases a code-first, metadata-driven workflow where:
+Schema evolution, a new column, a new dimension table or changed relationships, the ERD updates automatically. 
+
+**No manual diagrams. No drift. No additional work. Documentation always up to date.**
+
+Modern analytics stacks evolve quickly, but documentation often lags behind reality. This repository showcases a **code-first**, metadata-driven workflow where:
 
 1. dbt tests define logical relationships
 
