@@ -1,8 +1,8 @@
 # Auto-Generate ERD from dbt Constraints 🚀
 
-```markdown
-Turn dbt tests into database constraints and always-up-to-date ER diagrams.
-```
+
+### Turn dbt tests into database constraints and always-up-to-date ER diagrams.
+
 This project demonstrates how dbt can be used as a single source of truth for both data integrity and data model documentation by automatically generating ER diagrams directly from database metadata. 
 
 ![Overview](docs/dbt_to_erd_image.png)
@@ -21,9 +21,9 @@ This project demonstrates how dbt can be used as a single source of truth for bo
 
 ## The Core Idea
 
-Schema evolution, a new column, a new dimension table or changed relationships, the ERD updates automatically. 
+### Schema evolution, a new column, a new dimension table or changed relationships, the ERD updates automatically. 
 
-**No manual diagrams. No drift. No additional work. Documentation always up to date.**
+No manual diagrams. No drift. No additional work. Documentation always up to date.
 
 Modern analytics stacks evolve quickly, but documentation often lags behind reality. This repository showcases a **code-first**, metadata-driven workflow where:
 
