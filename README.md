@@ -1,11 +1,13 @@
-# Auto-Generate ERD from dbt Constraints 🚀
+# Auto-Generate ERD from dbt Constraints
 
 
 ### Turn dbt tests into database constraints and always-up-to-date ER diagrams.
 
-This project demonstrates how dbt can be used as a single source of truth for both data integrity and data model documentation by automatically generating ER diagrams directly from database metadata. 
+This project shows how dbt can act as a single source of truth for both data integrity and data model documentation, by generating ER diagrams directly from database metadata. 
 
 ![Overview](docs/dbt_to_erd_image.png)
+
+> **For Recruiters:** A Python tool that turns dbt tests into live database constraints and auto-generates always-current ER diagrams, showing both data modeling depth and a builder's instinct for automating away manual documentation.
 
 ## Short Summary
 
@@ -23,9 +25,9 @@ This project demonstrates how dbt can be used as a single source of truth for bo
 
 ### Schema evolution, a new column, a new dimension table or changed relationships, the ERD updates automatically. 
 
-No manual diagrams. No drift. No additional work. Documentation always up to date.
+No manual diagrams, no drift, no extra work: documentation that's always up to date.
 
-Modern analytics stacks evolve quickly, but documentation often lags behind reality. This repository showcases a **code-first**, metadata-driven workflow where:
+Modern analytics stacks evolve quickly, but documentation often lags behind reality. This repository is a code-first, metadata-driven workflow where:
 
 1. dbt tests define logical relationships
 
@@ -54,7 +56,7 @@ This keeps modeling, enforcement, and documentation aligned by design.
 
 * Use the generated .mmd files directly in: Github, VS Code, Confluence. Plugins exist.
 
-## ⚙️ The Workflow
+## The Workflow
 
 ```mermaid
 flowchart TD
@@ -71,7 +73,7 @@ flowchart TD
 * **SQLAlchemy**: Reflects schema metadata from the database.
 * **Mermaid.js**: Renders ER diagrams from generated .mmd files.
 
-## 🚀 How to set the constraints with dbt
+## How to set the constraints with dbt
 
 The ERD generator relies on physical database constraints.
 These constraints are created using the dbt_constraints package. The package converts dbt tests into database constraints:
