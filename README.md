@@ -47,7 +47,7 @@ The tool generated this diagram automatically:
 The project uses:
 
 * **dbt Core**: Defines models and tests that act as the semantic layer.
-* **Snowflake or PostgreSQL**: Target warehouse storing constraint metadata.
+* **PostgreSQL**: Target database storing constraint metadata. `main.py` connects to PostgreSQL only.
 * **dbt_constraints** (Snowflake Labs): Translates dbt tests into physical database constraints.
 * **SQLAlchemy**: Reflects schema metadata from the database.
 * **Mermaid.js**: Renders ER diagrams from generated .mmd files.
@@ -63,29 +63,75 @@ The ERD generator relies on physical database constraints. The dbt_constraints p
 
 Most OLAP databases do not enforce these constraints, but they persist them as metadata. That metadata is exactly what the ERD generator uses.
 
-**Example dbt `schema.yml`:**
+**Example dbt `schema.yml`** (shortened from `dbt/seeds/schema.yml`):
 ```yaml
 seeds:
   - name: fct_orders
     columns:
-      - name: order_id
+      - name: order_key
         tests:
-          - dbt_constraints.primary_key              - 
-      - name: customer_id
+          - dbt_constraints.primary_key
+      - name: customer_key
         tests:
           - relationships:
               arguments:
                 to: ref('dim_customers')
-                field: customer_id
+                field: customer_key
 
 ```
 
-**Add the package** to your `dbt_project.yml` and run dbt deps:
+**Add the package** to your `packages.yml` (here: `dbt/packages.yml`) and run dbt deps:
 ```yaml
 packages:
   - package: Snowflake-Labs/dbt_constraints
-    version: ">=0.6.0"
+    version: 1.0.7
 ```
+
+## How to run the generator
+
+The generator reads the keys from a PostgreSQL database, so set the constraints with dbt first (see the section above). Start `main.py` from the repository root. It looks for `.config`, `.secrets/.env` and `logs/` relative to the folder you start it in.
+
+1. Install the Python packages:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. Put your database login in `.secrets/.env`. The `.gitignore` keeps that folder out of Git.
+
+   ```
+   PG_DATABASE=...
+   PG_USER=...
+   PG_PASSWORD=...
+   ```
+
+   `PG_HOST` and `PG_PORT` are optional. They default to `localhost` and `5432`.
+
+3. Check the settings in `.config`:
+
+   | Setting | Value in `.config` | Default in `main.py` | What it does |
+   |---|---|---|---|
+   | `FACT_TABLE` | `fct_orders` | none (required) | Table the diagram starts from |
+   | `DB_SCHEMA` | `automatic_erd_generating` | `public` | Schema to read |
+   | `OUTPUT_FILE` | `star_erd.mmd` | `erd_output.mmd` | Name of the Mermaid file |
+   | `OUTPUT_FOLDER` | `results` | `results` | Folder for the Mermaid file |
+   | `MAX_DEPTH` | not set | `10` | How many foreign key levels to follow |
+
+   A variable already set in your shell wins over both files. `.secrets/.env` wins over `.config`.
+
+4. Run the generator:
+
+   ```bash
+   python main.py
+   ```
+
+   With the settings above, it writes `results/star_erd.mmd` and a log file, `logs/erd_generator.log`.
+
+5. To turn the diagram into a PNG, use the Mermaid CLI command that `main.py` prints at the end:
+
+   ```bash
+   mmdc -i results/star_erd.mmd -o star_erd.png
+   ```
 
 ## License
 
