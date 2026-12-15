@@ -1,3 +1,5 @@
+![ER diagrams from dbt constraints: define keys once in dbt tests, and the diagram is read from the database itself. The right side shows the generator's real output, results/star_erd.mmd rendered with Mermaid: fct_orders with foreign keys to dim_products and dim_customers](docs/hero-banner.png)
+
 # Auto-Generate ERD from dbt Constraints
 
 Turn dbt tests into database constraints and always-up-to-date ER diagrams.
